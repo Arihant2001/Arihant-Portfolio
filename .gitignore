@@ -1,0 +1,30 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js build & cache
+/.next/
+/out/
+/build/
+/dist/
+/.sanity/
+
+# Environment variables (keep .env.example, never commit secrets)
+.env
+.env.*
+!.env.example
+
+# TypeScript & Next generated files
+*.tsbuildinfo
+next-env.d.ts
+
+# Vercel
+.vercel
+
+# Logs & OS files
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,18 @@
+import { Header } from "@/components/Header";
+import { ScrollyCanvas } from "@/components/ScrollyCanvas";
+import { Projects } from "@/components/Projects";
+import { Footer } from "@/components/Footer";
+import { getPortfolioContent } from "@/lib/portfolio-loader";
+
+export default async function HomePage() {
+  const { settings, projects, source } = await getPortfolioContent();
+
+  return (
+    <main className="min-h-screen bg-[#121212] text-[#F5F5F7]">
+      <Header fullName={settings.fullName} />
+      <ScrollyCanvas settings={settings} />
+      <Projects projects={projects} settings={settings} />
+      <Footer settings={settings} source={source} />
+    </main>
+  );
+}
