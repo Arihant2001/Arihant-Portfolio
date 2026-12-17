@@ -78,6 +78,25 @@ export function Overlay({ scrollYProgress, settings }: OverlayProps) {
     };
   }, [activeSection, settings.experiences, scrollYProgress, updateExpY]);
 
+  useEffect(() => {
+    if (!selectedGroup) return;
+    const prevBody = document.body.style.overflow;
+    const prevHtml = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedGroup(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevBody;
+      document.documentElement.style.overflow = prevHtml;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedGroup]);
+
   return (
     <>
       <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
@@ -86,9 +105,9 @@ export function Overlay({ scrollYProgress, settings }: OverlayProps) {
             {activeSection === 0 && (
               <motion.div
                 key="section-0"
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 28 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -24 }}
+                exit={{ opacity: 0, y: -28 }}
                 transition={{ duration: 0.28, ease: "easeOut" }}
                 className="absolute inset-0 flex flex-col items-start justify-end pb-20 text-left sm:justify-center sm:pb-0"
               >
@@ -165,7 +184,7 @@ export function Overlay({ scrollYProgress, settings }: OverlayProps) {
                 initial={{ opacity: 0, y: 28 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -28 }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
+                transition={{ duration: 0.28, ease: "easeOut" }}
                 className="absolute inset-0 flex flex-col items-start justify-start pt-20 pb-8 text-left"
               >
                 <h2 className="mb-5 shrink-0 text-2xl font-semibold tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] sm:text-4xl">
@@ -174,12 +193,12 @@ export function Overlay({ scrollYProgress, settings }: OverlayProps) {
 
                 <div
                   ref={expViewportRef}
-                  className="w-full max-w-xl flex-1 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_3%,black_90%,transparent_100%)]"
+                  className="w-full max-w-xl flex-1 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_2%,black_92%,transparent_100%)]"
                 >
                   <motion.div
                     ref={expContentRef}
                     style={{ y: expY }}
-                    className="pt-1 pb-10"
+                    className="pt-4 pb-10"
                   >
                     <div className="space-y-6">
                       {settings.experiences.map((group) => {
@@ -337,7 +356,7 @@ export function Overlay({ scrollYProgress, settings }: OverlayProps) {
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-white/15 bg-[#18181b]/95 p-6 shadow-2xl backdrop-blur-2xl sm:p-8"
+              className="relative max-h-[85vh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-3xl border border-white/15 bg-[#18181b]/95 p-6 shadow-2xl backdrop-blur-2xl sm:p-8"
             >
               <button
                 type="button"

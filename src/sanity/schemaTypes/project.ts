@@ -1,22 +1,16 @@
+import {
+  orderRankField,
+  orderRankOrdering,
+} from "@sanity/orderable-document-list";
 import { defineField, defineType } from "sanity";
 
 export const projectType = defineType({
   name: "project",
-  title: "Project / Experience Card",
+  title: "Project",
   type: "document",
+  orderings: [orderRankOrdering],
   fields: [
-    defineField({
-      name: "order",
-      title: "Display Order",
-      type: "number",
-      initialValue: 1,
-    }),
-    defineField({
-      name: "number",
-      title: "Card Number (e.g. 01, 02)",
-      type: "string",
-      validation: (Rule) => Rule.required(),
-    }),
+    orderRankField({ type: "project" }),
     defineField({
       name: "title",
       title: "Title",
@@ -30,19 +24,19 @@ export const projectType = defineType({
     }),
     defineField({
       name: "org",
-      title: "Organization / Role",
+      title: "Organization (Optional)",
+      type: "string",
+    }),
+    defineField({
+      name: "timeline",
+      title: "Project Timeline (Optional)",
+      description: "e.g. Jan 2025 – Mar 2025",
       type: "string",
     }),
     defineField({
       name: "liveUrl",
       title: "Live Project URL (Optional)",
       type: "url",
-    }),
-    defineField({
-      name: "coverImage",
-      title: "Cover Image (Optional)",
-      type: "image",
-      options: { hotspot: true },
     }),
     defineField({
       name: "description",
@@ -62,11 +56,6 @@ export const projectType = defineType({
       title: "Tech & Skill Tags",
       type: "array",
       of: [{ type: "string" }],
-    }),
-    defineField({
-      name: "impact",
-      title: "Bottom Impact Line",
-      type: "string",
     }),
   ],
 });

@@ -14,6 +14,11 @@ export interface ExperienceGroup {
   roles: ExperienceRole[];
 }
 
+export interface AchievementItem {
+  title: string;
+  url?: string;
+}
+
 export interface SiteSettings {
   fullName: string;
   heroTagline: string;
@@ -25,25 +30,28 @@ export interface SiteSettings {
   section2Heading: string;
   section2Body: string;
   experiences: ExperienceGroup[];
-  credentials: string[];
+  credentials: AchievementItem[];
   workSectionSubtitle: string;
   footerHeading: string;
   footerDescription: string;
   email: string;
   linkedinUrl: string;
   githubUrl: string;
+  instagramUrl?: string;
+  showGithub?: boolean;
+  showLinkedIn?: boolean;
+  showInstagram?: boolean;
+  showEmail?: boolean;
 }
 
 export interface ProjectItem {
   id: string;
-  number: string;
   title: string;
   subtitle: string;
-  org: string;
-  image?: string;
+  org?: string;
+  timeline?: string;
   liveUrl?: string;
   description: string;
   highlights: string[];
   tags: string[];
-  impact: string;
 }

@@ -29,19 +29,22 @@ export const SITE_SETTINGS_QUERY = groq`*[_type == "siteSettings"][0]{
   footerDescription,
   email,
   linkedinUrl,
-  githubUrl
+  githubUrl,
+  instagramUrl,
+  showGithub,
+  showLinkedIn,
+  showInstagram,
+  showEmail
 }`;
 
-export const PROJECTS_QUERY = groq`*[_type == "project"] | order(order asc){
+export const PROJECTS_QUERY = groq`*[_type == "project"] | order(orderRank){
   "id": _id,
-  number,
   title,
   subtitle,
   org,
+  timeline,
   liveUrl,
-  "image": coverImage.asset->url,
   description,
   highlights,
-  tags,
-  impact
+  tags
 }`;

@@ -2,6 +2,7 @@ import { Header } from "@/components/Header";
 import { ScrollyCanvas } from "@/components/ScrollyCanvas";
 import { Projects } from "@/components/Projects";
 import { Footer } from "@/components/Footer";
+import { FloatingSocialDock } from "@/components/SocialIcons";
 import { getPortfolioContent } from "@/lib/portfolio-loader";
 
 export default async function HomePage() {
@@ -13,6 +14,7 @@ export default async function HomePage() {
       <ScrollyCanvas settings={settings} />
       <Projects projects={projects} settings={settings} />
       <Footer settings={settings} source={source} />
+      <FloatingSocialDock settings={settings} />
     </main>
   );
 }

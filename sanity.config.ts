@@ -1,3 +1,4 @@
+import { orderableDocumentListDeskItem } from "@sanity/orderable-document-list";
 import { visionTool } from "@sanity/vision";
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
@@ -11,7 +12,22 @@ export default defineConfig({
   title: "Arihant Jain — Portfolio Studio",
   schema,
   plugins: [
-    structureTool(),
+    structureTool({
+      structure: (S, context) =>
+        S.list()
+          .title("Content")
+          .items([
+            S.documentTypeListItem("siteSettings").title(
+              "Portfolio Settings & Copy"
+            ),
+            orderableDocumentListDeskItem({
+              type: "project",
+              title: "Projects (Drag to Reorder)",
+              S,
+              context,
+            }),
+          ]),
+    }),
     visionTool({ defaultApiVersion: apiVersion }),
   ],
 });

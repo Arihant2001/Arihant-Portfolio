@@ -125,9 +125,26 @@ export const siteSettingsType = defineType({
     }),
     defineField({
       name: "credentials",
-      title: "Credentials Strip Pills",
+      title: "Achievements",
       type: "array",
-      of: [{ type: "string" }],
+      of: [
+        {
+          type: "object",
+          fields: [
+            {
+              name: "title",
+              title: "Achievement Title",
+              type: "string",
+            },
+            {
+              name: "url",
+              title: "Link / Certificate URL (Optional)",
+              description: "Optional link (e.g. https://...)",
+              type: "string",
+            },
+          ],
+        },
+      ],
     }),
     defineField({
       name: "workSectionSubtitle",
@@ -160,6 +177,35 @@ export const siteSettingsType = defineType({
       name: "githubUrl",
       title: "GitHub URL",
       type: "url",
+    }),
+    defineField({
+      name: "instagramUrl",
+      title: "Instagram URL",
+      type: "url",
+    }),
+    defineField({
+      name: "showGithub",
+      title: "Show GitHub Icon",
+      type: "boolean",
+      initialValue: true,
+    }),
+    defineField({
+      name: "showLinkedIn",
+      title: "Show LinkedIn Icon",
+      type: "boolean",
+      initialValue: true,
+    }),
+    defineField({
+      name: "showInstagram",
+      title: "Show Instagram Icon",
+      type: "boolean",
+      initialValue: true,
+    }),
+    defineField({
+      name: "showEmail",
+      title: "Show Email Button",
+      type: "boolean",
+      initialValue: true,
     }),
   ],
 });

@@ -55,12 +55,12 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     },
   ],
   credentials: [
-    "Associate (SDE2) @ Deutsche Bank",
-    "3.5+ Yrs Production FinTech",
-    "Product Management & SDLC",
-    "DB Cloud Engineer (Distinction)",
-    "Generative AI & Distributed Systems",
-    "LeetCode 3★ · CodeChef 4★",
+    { title: "Associate (SDE2) @ Deutsche Bank" },
+    { title: "Product Management & SDLC" },
+    { title: "CHANAKYA Fellow @ IIT Ropar" },
+    { title: "DB Cloud Engineer (Distinction)" },
+    { title: "Generative AI & Distributed Systems" },
+    { title: "LeetCode 3★ · CodeChef 4★" },
   ],
   workSectionSubtitle:
     "3.5+ years across Distributed Systems, Full-Stack Engineering, Product Management, Generative AI, and Technical Leadership.",
@@ -70,16 +70,19 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   email: "arihantjain0109@gmail.com",
   linkedinUrl: "https://www.linkedin.com/in/arihant-jain-01",
   githubUrl: "https://github.com/Arihant2001",
+  instagramUrl: "https://www.instagram.com",
+  showGithub: true,
+  showLinkedIn: true,
+  showInstagram: true,
+  showEmail: true,
 };
 
 export const DEFAULT_PROJECTS: ProjectItem[] = [
   {
     id: "deutsche-bank-systems",
-    number: "01",
     title: "Distributed FinTech & SDLC Execution",
     subtitle: "Backend Architecture · Full-Stack · Incident Response",
-    org: "Deutsche Bank · Associate (3.5+ yrs)",
-    image: "/projects/credit-risk.jpg",
+    org: "Deutsche Bank",
     description:
       "Architecting scalable services, event-driven pipelines, and user-centric interfaces in high-availability production banking—driving operational efficiency, lead time reduction, and end-to-end SDLC execution.",
     highlights: [
@@ -88,15 +91,12 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
       "End-to-End Ownership: Agile Project Management, Jira/Confluence workflows, DevOps, Incident Response, and DB Cloud Engineer Program (With Distinction).",
     ],
     tags: ["Java", "Spring Boot", "Apache Kafka", "Oracle DB", "GraphQL"],
-    impact: "Associate (SDE2) · High-Availability FinTech",
   },
   {
     id: "iit-ropar-research",
-    number: "02",
     title: "Generative AI, ML & Applied Research",
     subtitle: "Generative AI · Machine Learning · Computer Vision",
     org: "Applied AI & Prior Research",
-    image: "/projects/tiny-object.jpg",
     description:
       "Hands-on experience building with Generative AI and Machine Learning—combining LLM/AI workflow exploration with prior ML & computer vision research at CSIR-CSIO and IIT Ropar.",
     highlights: [
@@ -105,15 +105,12 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
       "Bridging AI capabilities with production reliability and product-first problem framing.",
     ],
     tags: ["Generative AI", "Python", "Machine Learning", "Computer Vision"],
-    impact: "Applied Generative AI & ML",
   },
   {
     id: "community-tech-leadership",
-    number: "03",
     title: "Product, Team Leadership & E-Summit",
     subtitle: "Head of Technology · PEC Institute Color",
-    org: "PEC Chandigarh · ACM & EIC-PEC",
-    image: "/projects/pecfest-tech.jpg",
+    org: "PEC Chandigarh",
     description:
       "Combining Product Management and Team Leadership across large-scale student tech ecosystems—serving as Head of Technology for E-Summit, Core Committee at PEC ACM CSS, and organizer for CodeChef & PECFEST.",
     highlights: [
@@ -122,15 +119,12 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
       "Organized fortnightly CodeChef PEC Chapter contests (problem setting & editorials) and designed PECFEST's homepage.",
     ],
     tags: ["Product Management", "Agile", "Node.js", "Team Leadership"],
-    impact: "PEC Institute Color · 3.5+ yrs Leadership",
   },
   {
     id: "algorithms-and-blockchain",
-    number: "04",
     title: "Web3 / NFT Marketplace & Competitive Coding",
     subtitle: "Blockchain Engineering & CS Fundamentals",
-    org: "Flugelsoft · LeetCode 3★ · CodeChef 4★",
-    image: "/projects/fintech-ux.jpg",
+    org: "Flugelsoft",
     description:
       "Hands-on Blockchain and NFT Marketplace development using Python and web3.js at Flugelsoft Group of Companies, backed by strong OOP and algorithmic fundamentals.",
     highlights: [
@@ -139,6 +133,5 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
       "Honors: JEE Advanced 2019, Electronica 3rd Prize, Code Rush 2.0 3rd Prize, and Hacktoberfest Winner.",
     ],
     tags: ["web3.js", "Blockchain", "C++", "Python", "OOP & DSA"],
-    impact: "LeetCode 3★ · CodeChef 4★ · HackerRank 5★",
   },
 ];
