@@ -9,6 +9,7 @@ export interface ExperienceRole {
 
 export interface ExperienceGroup {
   company: string;
+  employmentType?: string;
   totalDuration?: string;
   description?: string;
   roles: ExperienceRole[];
@@ -18,6 +19,40 @@ export interface AchievementItem {
   title: string;
   url?: string;
 }
+
+export interface SkillCategory {
+  category: string;
+  skills: string[];
+}
+
+export type ProfilePlatform =
+  | "leetcode"
+  | "codechef"
+  | "geeksforgeeks"
+  | "hackerrank"
+  | "github"
+  | "resume"
+  | "linkedin"
+  | "other";
+
+export interface ProfileLinkItem {
+  platform: ProfilePlatform;
+  title: string;
+  url: string;
+  visible?: boolean;
+}
+
+export type CodingProfileKey =
+  | "leetcode"
+  | "codechef"
+  | "geeksforgeeks"
+  | "hackerrank"
+  | "github"
+  | "resume";
+
+export type ConnectProfileKey = "phone" | "linkedin" | "email";
+
+export type FloatingIconKey = CodingProfileKey | ConnectProfileKey;
 
 export interface SiteSettings {
   fullName: string;
@@ -31,17 +66,32 @@ export interface SiteSettings {
   section2Body: string;
   experiences: ExperienceGroup[];
   credentials: AchievementItem[];
+  skillCategories: SkillCategory[];
+  profiles: ProfileLinkItem[];
   workSectionSubtitle: string;
   footerHeading: string;
   footerDescription: string;
   email: string;
+  phoneNumber?: string;
   linkedinUrl: string;
   githubUrl: string;
-  instagramUrl?: string;
+  leetcodeUrl?: string;
+  codechefUrl?: string;
+  gfgUrl?: string;
+  hackerrankUrl?: string;
+  resumeUrl?: string;
   showGithub?: boolean;
   showLinkedIn?: boolean;
-  showInstagram?: boolean;
   showEmail?: boolean;
+  showPhone?: boolean;
+  showLeetCode?: boolean;
+  showCodeChef?: boolean;
+  showGfg?: boolean;
+  showHackerRank?: boolean;
+  showResume?: boolean;
+  profileOrder?: CodingProfileKey[];
+  connectOrder?: ConnectProfileKey[];
+  floatingIcons?: FloatingIconKey[];
 }
 
 export interface ProjectItem {
@@ -50,6 +100,7 @@ export interface ProjectItem {
   subtitle: string;
   org?: string;
   timeline?: string;
+  image?: string;
   liveUrl?: string;
   description: string;
   highlights: string[];

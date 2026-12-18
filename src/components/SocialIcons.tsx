@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { SiteSettings } from "@/types/portfolio";
+import { FileText, Phone } from "lucide-react";
+import { FloatingIconKey, SiteSettings } from "@/types/portfolio";
 
 export function GitHubIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -30,6 +31,87 @@ export function InstagramIcon({ className = "h-4 w-4" }: { className?: string })
   );
 }
 
+export function LeetCodeIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z" />
+    </svg>
+  );
+}
+
+export function CodeChefIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <rect
+        x="2"
+        y="2"
+        width="20"
+        height="20"
+        rx="4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+      <text
+        x="12"
+        y="15.5"
+        textAnchor="middle"
+        fill="currentColor"
+        fontSize="10.5"
+        fontWeight="700"
+        fontFamily="system-ui, -apple-system, sans-serif"
+        letterSpacing="-0.5"
+      >
+        cc
+      </text>
+    </svg>
+  );
+}
+
+export function GeeksForGeeksIcon({
+  className = "h-4 w-4",
+}: {
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 28 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="butt"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Left mirrored G */}
+      <path d="M4.2 4.5 A5.2 5.2 0 1 1 2.8 8 H13" />
+      {/* Right G */}
+      <path d="M23.8 4.5 A5.2 5.2 0 1 0 25.2 8 H15" />
+    </svg>
+  );
+}
+
+export function HackerRankIcon({
+  className = "h-4 w-4",
+}: {
+  className?: string;
+}) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M12 0c1.285 0 9.75 4.886 10.392 6 .645 1.115.645 10.885 0 12S13.287 24 12 24s-9.75-4.885-10.395-6c-.641-1.115-.641-10.885 0-12C2.25 4.886 10.715 0 12 0zm2.295 6.799c-.141 0-.258.115-.258.258v3.875H9.963V6.908h.701c.141 0 .254-.115.254-.258 0-.094-.049-.176-.123-.221L9.223 4.882a.248.248 0 0 0-.354 0L7.302 6.43c-.075.045-.123.127-.123.221 0 .143.113.258.254.258h.7v10.033c0 .143.115.258.258.258h1.314c.143 0 .258-.115.258-.258v-4.294h4.074v4.036h-.701c-.141 0-.254.115-.254.258 0 .094.049.176.123.221l1.572 1.547a.248.248 0 0 0 .354 0l1.567-1.547c.075-.045.123-.127.123-.221 0-.143-.113-.258-.254-.258h-.7V7.057c0-.143-.115-.258-.258-.258h-1.313z" />
+    </svg>
+  );
+}
+
+export function GmailIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" />
+    </svg>
+  );
+}
+
 interface FloatingSocialDockProps {
   settings: SiteSettings;
 }
@@ -52,32 +134,96 @@ export function FloatingSocialDock({ settings }: FloatingSocialDockProps) {
     return () => observer.disconnect();
   }, []);
 
-  const items = [
-    settings.showGithub !== false && settings.githubUrl
+  const iconRegistry: Record<
+    FloatingIconKey,
+    { label: string; href: string; icon: React.ReactNode; external?: boolean } | null
+  > = {
+    github: settings.githubUrl
       ? {
           label: "GitHub",
           href: settings.githubUrl,
           icon: <GitHubIcon className="h-5 w-5" />,
+          external: true,
         }
       : null,
-    settings.showLinkedIn !== false && settings.linkedinUrl
+    linkedin: settings.linkedinUrl
       ? {
           label: "LinkedIn",
           href: settings.linkedinUrl,
           icon: <LinkedInIcon className="h-5 w-5" />,
+          external: true,
         }
       : null,
-    settings.showInstagram !== false && settings.instagramUrl
+    leetcode: settings.leetcodeUrl
       ? {
-          label: "Instagram",
-          href: settings.instagramUrl,
-          icon: <InstagramIcon className="h-5 w-5" />,
+          label: "LeetCode",
+          href: settings.leetcodeUrl,
+          icon: <LeetCodeIcon className="h-5 w-5" />,
+          external: true,
         }
       : null,
-  ].filter(Boolean) as {
+    codechef: settings.codechefUrl
+      ? {
+          label: "CodeChef",
+          href: settings.codechefUrl,
+          icon: <CodeChefIcon className="h-5 w-5" />,
+          external: true,
+        }
+      : null,
+    geeksforgeeks: settings.gfgUrl
+      ? {
+          label: "GeeksforGeeks",
+          href: settings.gfgUrl,
+          icon: <GeeksForGeeksIcon className="h-5 w-5" />,
+          external: true,
+        }
+      : null,
+    hackerrank: settings.hackerrankUrl
+      ? {
+          label: "HackerRank",
+          href: settings.hackerrankUrl,
+          icon: <HackerRankIcon className="h-5 w-5" />,
+          external: true,
+        }
+      : null,
+    resume: settings.resumeUrl
+      ? {
+          label: "Resume",
+          href: settings.resumeUrl,
+          icon: <FileText className="h-5 w-5" />,
+          external: true,
+        }
+      : null,
+    email: settings.email
+      ? {
+          label: "Email",
+          href: `mailto:${settings.email}`,
+          icon: <GmailIcon className="h-5 w-5" />,
+          external: false,
+        }
+      : null,
+    phone: settings.phoneNumber
+      ? {
+          label: settings.phoneNumber,
+          href: `tel:${settings.phoneNumber.replace(/\s+/g, "")}`,
+          icon: <Phone className="h-5 w-5" />,
+          external: false,
+        }
+      : null,
+  };
+
+  const selectedKeys: FloatingIconKey[] =
+    settings.floatingIcons && settings.floatingIcons.length > 0
+      ? settings.floatingIcons.filter((k) => k in iconRegistry)
+      : ["github", "linkedin", "email"];
+
+  const items = selectedKeys
+    .map((key) => iconRegistry[key])
+    .filter(Boolean) as {
     label: string;
     href: string;
     icon: React.ReactNode;
+    external?: boolean;
   }[];
 
   if (items.length === 0) return null;
@@ -91,14 +237,14 @@ export function FloatingSocialDock({ settings }: FloatingSocialDockProps) {
           exit={{ opacity: 0, y: 16 }}
           transition={{ duration: 0.22, ease: "easeOut" }}
           aria-label="Quick social links"
-          className="fixed right-6 bottom-6 z-40 flex items-center gap-2 rounded-full border border-white/10 bg-[#121212]/75 p-2 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-2xl backdrop-saturate-150"
+          className="fixed right-6 bottom-6 z-40 flex items-center gap-2 rounded-full border border-white/10 bg-[#121212]/60 p-2 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-2xl backdrop-saturate-150"
         >
           {items.map((item) => (
             <a
               key={item.label}
               href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={item.external ? "_blank" : undefined}
+              rel={item.external ? "noopener noreferrer" : undefined}
               aria-label={item.label}
               title={item.label}
               className="inline-flex h-11 w-11 items-center justify-center rounded-full text-zinc-300 transition-colors hover:bg-white/[0.1] hover:text-amber-300"

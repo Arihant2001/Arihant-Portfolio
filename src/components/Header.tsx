@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
 
 interface HeaderProps {
   fullName: string;
@@ -58,50 +57,89 @@ export function Header({ fullName }: HeaderProps) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-40 px-6 transition-all duration-300 sm:px-10 ${
         isGlass
           ? "bg-[#121212]/70 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_8px_32px_rgba(0,0,0,0.35)]"
           : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:py-5">
+      <div className="mx-auto flex max-w-6xl items-center justify-between py-4 sm:py-5">
         <a
           href="#"
-          className="text-base font-semibold tracking-tight text-white transition-colors hover:text-amber-300"
+          className="inline-flex items-center gap-2.5 text-base font-semibold tracking-tight text-white transition-colors hover:text-amber-300"
         >
-          {fullName}
-          <span className="text-amber-400">.</span>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 64 64"
+            fill="none"
+            className="h-7 w-7 shrink-0"
+            aria-hidden="true"
+          >
+            <rect width="64" height="64" rx="16" fill="#121212" />
+            <rect
+              x="2"
+              y="2"
+              width="60"
+              height="60"
+              rx="14"
+              stroke="#ffffff"
+              strokeOpacity="0.18"
+              strokeWidth="2"
+            />
+            <path
+              d="M17.5 44L26 20H31L39.5 44H34.7L32.9 38.4H24.1L22.3 44H17.5ZM25.3 34.4H31.7L28.5 24.4L25.3 34.4Z"
+              fill="#F5F5F7"
+            />
+            <path
+              d="M41.5 20H46V36.5C46 41.3 43 44.4 38.3 44.4C37.2 44.4 36.3 44.2 35.5 43.9L36.4 40C36.9 40.2 37.5 40.3 38.1 40.3C40.3 40.3 41.5 38.9 41.5 36.4V20Z"
+              fill="#F5F5F7"
+            />
+          </svg>
+          <span>{fullName}</span>
         </a>
 
         <nav className="flex items-center gap-4 text-xs font-medium tracking-wide text-zinc-400 sm:gap-6 sm:text-sm">
           <a
             href="#experience"
             onClick={scrollToExperience}
-            className="hidden transition-colors hover:text-white sm:inline"
+            className="hidden transition-colors hover:text-amber-300 sm:inline"
           >
             Experience
           </a>
           <a
-            href="#achievements"
-            onClick={(e) => scrollToSection(e, "achievements")}
-            className="hidden transition-colors hover:text-white sm:inline"
-          >
-            Achievements
-          </a>
-          <a
             href="#projects"
             onClick={(e) => scrollToSection(e, "projects")}
-            className="transition-colors hover:text-white"
+            className="transition-colors hover:text-amber-300"
           >
             Projects
           </a>
           <a
+            href="#skills"
+            onClick={(e) => scrollToSection(e, "skills")}
+            className="hidden transition-colors hover:text-amber-300 md:inline"
+          >
+            Skills
+          </a>
+          <a
+            href="#achievements"
+            onClick={(e) => scrollToSection(e, "achievements")}
+            className="hidden transition-colors hover:text-amber-300 sm:inline"
+          >
+            Achievements
+          </a>
+          <a
+            href="#profiles"
+            onClick={(e) => scrollToSection(e, "profiles")}
+            className="hidden transition-colors hover:text-amber-300 lg:inline"
+          >
+            Profiles
+          </a>
+          <a
             href="#contact"
             onClick={(e) => scrollToSection(e, "contact")}
-            className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs text-white transition-all hover:border-amber-400/50 hover:bg-white/[0.12]"
+            className="text-amber-300 transition-colors hover:text-amber-200"
           >
-            <span>Connect with Me</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-amber-400" />
+            Connect with Me
           </a>
         </nav>
       </div>

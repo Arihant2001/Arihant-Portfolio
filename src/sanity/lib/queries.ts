@@ -12,6 +12,7 @@ export const SITE_SETTINGS_QUERY = groq`*[_type == "siteSettings"][0]{
   section2Body,
   experiences[]{
     company,
+    employmentType,
     totalDuration,
     description,
     roles[]{
@@ -24,27 +25,51 @@ export const SITE_SETTINGS_QUERY = groq`*[_type == "siteSettings"][0]{
     }
   },
   credentials,
+  skillCategories[]{
+    category,
+    skills
+  },
+  profiles[]{
+    platform,
+    title,
+    url,
+    visible
+  },
   workSectionSubtitle,
   footerHeading,
   footerDescription,
   email,
+  phoneNumber,
   linkedinUrl,
   githubUrl,
-  instagramUrl,
+  leetcodeUrl,
+  codechefUrl,
+  gfgUrl,
+  hackerrankUrl,
+  "resumeUrl": coalesce(resumeFile.asset->url, resumeUrl),
   showGithub,
   showLinkedIn,
-  showInstagram,
-  showEmail
+  showEmail,
+  showPhone,
+  showLeetCode,
+  showCodeChef,
+  showGfg,
+  showHackerRank,
+  showResume,
+  profileOrder,
+  connectOrder,
+  floatingIcons
 }`;
 
-export const PROJECTS_QUERY = groq`*[_type == "project"] | order(orderRank){
+export const PROJECTS_QUERY = groq`*[_type == "project" && visible != false] | order(orderRank){
   "id": _id,
   title,
   subtitle,
   org,
   timeline,
   liveUrl,
+  "image": coverImage.asset->url,
   description,
-  highlights,
-  tags
+  "highlights": coalesce(highlights, []),
+  "tags": coalesce(tags, [])
 }`;

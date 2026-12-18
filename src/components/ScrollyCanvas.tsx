@@ -2,13 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useMotionValueEvent, useScroll } from "framer-motion";
-import { SiteSettings } from "@/types/portfolio";
+import { ProjectItem, SiteSettings } from "@/types/portfolio";
 import { Overlay } from "./Overlay";
 
 const TOTAL_FRAMES = 120;
 
 interface ScrollyCanvasProps {
   settings: SiteSettings;
+  projects: ProjectItem[];
 }
 
 function getFramePath(index: number): string {
@@ -16,7 +17,7 @@ function getFramePath(index: number): string {
   return `/sequence/frame_${padded}.webp`;
 }
 
-export function ScrollyCanvas({ settings }: ScrollyCanvasProps) {
+export function ScrollyCanvas({ settings, projects }: ScrollyCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imagesRef = useRef<(HTMLImageElement | null)[]>(
@@ -192,7 +193,11 @@ export function ScrollyCanvas({ settings }: ScrollyCanvasProps) {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#121212] via-[#121212]/60 to-transparent" />
 
         {/* Parallax Typography Overlay */}
-        <Overlay scrollYProgress={scrollYProgress} settings={settings} />
+        <Overlay
+          scrollYProgress={scrollYProgress}
+          settings={settings}
+          projects={projects}
+        />
 
         {/* Minimal Preload Progress Indicator */}
         {!isReady && (

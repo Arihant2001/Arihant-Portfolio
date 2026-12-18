@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Lock, Mail } from "lucide-react";
-import { SiteSettings } from "@/types/portfolio";
-import { GitHubIcon, InstagramIcon, LinkedInIcon } from "./SocialIcons";
+import { ArrowUpRight, Lock, Phone } from "lucide-react";
+import { ConnectProfileKey, SiteSettings } from "@/types/portfolio";
+import { GmailIcon, LinkedInIcon } from "./SocialIcons";
 
 interface FooterProps {
   settings: SiteSettings;
@@ -12,45 +12,65 @@ interface FooterProps {
 }
 
 export function Footer({ settings, source }: FooterProps) {
-  const socialLinks = [
-    settings.showGithub !== false && settings.githubUrl
-      ? {
-          label: "GitHub",
-          href: settings.githubUrl,
-          icon: <GitHubIcon className="h-5 w-5" />,
-        }
-      : null,
-    settings.showLinkedIn !== false && settings.linkedinUrl
-      ? {
-          label: "LinkedIn",
-          href: settings.linkedinUrl,
-          icon: <LinkedInIcon className="h-5 w-5" />,
-        }
-      : null,
-    settings.showInstagram !== false && settings.instagramUrl
-      ? {
-          label: "Instagram",
-          href: settings.instagramUrl,
-          icon: <InstagramIcon className="h-5 w-5" />,
-        }
-      : null,
-  ].filter(Boolean) as {
-    label: string;
-    href: string;
-    icon: React.ReactNode;
-  }[];
+  const connectMap: Record<ConnectProfileKey, React.ReactNode | null> = {
+    phone:
+      settings.showPhone !== false && settings.phoneNumber ? (
+        <div
+          key="phone"
+          className="inline-flex h-12 items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-5 text-sm font-medium text-zinc-200"
+        >
+          <Phone className="h-4 w-4 text-zinc-200" />
+          <span>{settings.phoneNumber}</span>
+        </div>
+      ) : null,
+    linkedin:
+      settings.showLinkedIn !== false && settings.linkedinUrl ? (
+        <a
+          key="linkedin"
+          href={settings.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex h-12 items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-5 text-sm font-medium text-zinc-200 transition-all hover:border-amber-400/50 hover:bg-white/[0.12] hover:text-amber-200"
+        >
+          <LinkedInIcon className="h-4 w-4 text-zinc-200 transition-colors group-hover:text-amber-300" />
+          <span className="transition-colors group-hover:text-amber-200">
+            LinkedIn
+          </span>
+          <ArrowUpRight className="h-3.5 w-3.5 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-amber-300" />
+        </a>
+      ) : null,
+    email:
+      settings.showEmail !== false && settings.email ? (
+        <div
+          key="email"
+          className="inline-flex h-12 items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-5 text-sm font-medium text-zinc-200"
+        >
+          <GmailIcon className="h-4 w-4 text-zinc-200" />
+          <span>{settings.email}</span>
+        </div>
+      ) : null,
+  };
+
+  const order: ConnectProfileKey[] =
+    settings.connectOrder && settings.connectOrder.length > 0
+      ? settings.connectOrder
+      : ["phone", "linkedin", "email"];
+
+  const orderedConnectItems = order
+    .map((key) => connectMap[key])
+    .filter(Boolean);
 
   return (
     <footer
       id="contact"
-      className="border-t border-white/[0.08] bg-[#121212] px-6 py-16 sm:px-10"
+      className="bg-[#121212] px-6 pb-16 sm:px-10"
     >
       <motion.div
         initial={{ opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.28, ease: "easeOut" }}
-        className="mx-auto flex max-w-6xl flex-col justify-between gap-8 sm:flex-row sm:items-end"
+        className="mx-auto flex max-w-6xl flex-col justify-between gap-8 border-t border-white/[0.08] pt-10 sm:flex-row sm:items-end"
       >
         <div>
           <p className="text-xs font-medium tracking-[0.2em] uppercase text-amber-400">
@@ -64,40 +84,18 @@ export function Footer({ settings, source }: FooterProps) {
           </p>
         </div>
 
-        {/* Docked Social Icons + Email */}
+        {/* Ordered Connect Profiles: Call, LinkedIn, Email */}
         <div
           id="footer-social-dock"
-          className="flex flex-wrap items-center gap-2.5"
+          className="flex flex-wrap items-center gap-2.5 sm:justify-end"
         >
-          {socialLinks.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={item.label}
-              title={item.label}
-              className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-300 transition-all hover:border-amber-400/40 hover:bg-white/[0.08] hover:text-amber-300"
-            >
-              {item.icon}
-            </a>
-          ))}
-
-          {settings.showEmail !== false && settings.email && (
-            <a
-              href={`mailto:${settings.email}`}
-              className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-5 text-sm font-medium text-white transition-all hover:border-amber-400/50 hover:bg-white/[0.12]"
-            >
-              <Mail className="h-4 w-4 text-amber-400" />
-              <span>Email Me</span>
-            </a>
-          )}
+          {orderedConnectItems}
         </div>
       </motion.div>
 
-      <div className="mx-auto mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.06] pt-6 text-xs text-zinc-500">
+      <div className="mx-auto mt-12 flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6 text-xs text-zinc-500">
         <span>
-          © {new Date().getFullYear()} {settings.fullName}.
+          © {new Date().getFullYear()} {settings.fullName}
         </span>
         <div className="flex items-center gap-4">
           <span>

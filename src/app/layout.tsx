@@ -9,7 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Arihant Jain — SDE2 @ Deutsche Bank | Product & Distributed Systems",
+  title: "Arihant's Portfolio",
   description:
     "I build resilient systems, and believe consistency beats talent. 3.5+ years in production FinTech, Distributed Systems, Product Management, and Generative AI.",
 };

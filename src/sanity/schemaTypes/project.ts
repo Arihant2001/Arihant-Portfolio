@@ -12,6 +12,12 @@ export const projectType = defineType({
   fields: [
     orderRankField({ type: "project" }),
     defineField({
+      name: "visible",
+      title: "Show Project on Portfolio",
+      type: "boolean",
+      initialValue: true,
+    }),
+    defineField({
       name: "title",
       title: "Title",
       type: "string",
@@ -37,6 +43,12 @@ export const projectType = defineType({
       name: "liveUrl",
       title: "Live Project URL (Optional)",
       type: "url",
+    }),
+    defineField({
+      name: "coverImage",
+      title: "Inner Card Image (Optional)",
+      type: "image",
+      options: { hotspot: true },
     }),
     defineField({
       name: "description",

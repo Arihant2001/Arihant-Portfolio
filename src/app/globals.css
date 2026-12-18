@@ -40,3 +40,8 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #44444a;
 }
+
+.modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 16px;
+}

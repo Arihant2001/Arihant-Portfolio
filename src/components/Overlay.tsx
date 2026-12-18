@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   AnimatePresence,
   motion,
@@ -8,12 +9,32 @@ import {
   useMotionValue,
   useMotionValueEvent,
 } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Award, Gem, X } from "lucide-react";
-import { ExperienceGroup, SiteSettings } from "@/types/portfolio";
+import { ArrowDown, ArrowUpRight, Award, ExternalLink, Gem, X } from "lucide-react";
+import { ExperienceGroup, ProjectItem, SiteSettings } from "@/types/portfolio";
+import { useScrollLock } from "@/lib/useScrollLock";
+import { ProjectDetailModal } from "./ProjectDetailModal";
 
 interface OverlayProps {
   scrollYProgress: MotionValue<number>;
   settings: SiteSettings;
+  projects: ProjectItem[];
+}
+
+function getAssociatedProjects(
+  company: string,
+  projects: ProjectItem[]
+): ProjectItem[] {
+  const normalizedCompany = company.trim().toLowerCase();
+  if (!normalizedCompany) return [];
+  return projects.filter((p) => {
+    const org = (p.org || "").split("·")[0].trim().toLowerCase();
+    if (!org) return false;
+    return (
+      org === normalizedCompany ||
+      org.includes(normalizedCompany) ||
+      normalizedCompany.includes(org)
+    );
+  });
 }
 
 type ActiveSection = 0 | 1 | 2 | 3;
@@ -25,9 +46,12 @@ function getSectionForProgress(progress: number): ActiveSection {
   return 3;
 }
 
-export function Overlay({ scrollYProgress, settings }: OverlayProps) {
+export function Overlay({ scrollYProgress, settings, projects }: OverlayProps) {
   const [activeSection, setActiveSection] = useState<ActiveSection>(0);
   const [selectedGroup, setSelectedGroup] = useState<ExperienceGroup | null>(
+    null
+  );
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null
   );
 
@@ -78,24 +102,20 @@ export function Overlay({ scrollYProgress, settings }: OverlayProps) {
     };
   }, [activeSection, settings.experiences, scrollYProgress, updateExpY]);
 
+  useScrollLock(Boolean(selectedGroup));
+
   useEffect(() => {
     if (!selectedGroup) return;
-    const prevBody = document.body.style.overflow;
-    const prevHtml = document.documentElement.style.overflow;
-    document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedGroup(null);
+      if (e.key === "Escape" && !selectedProject) setSelectedGroup(null);
     };
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.body.style.overflow = prevBody;
-      document.documentElement.style.overflow = prevHtml;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [selectedGroup]);
+  }, [selectedGroup, selectedProject]);
 
   return (
     <>
@@ -202,12 +222,16 @@ export function Overlay({ scrollYProgress, settings }: OverlayProps) {
                   >
                     <div className="space-y-6">
                       {settings.experiences.map((group) => {
+                        const hasAssociatedProjects =
+                          getAssociatedProjects(group.company, projects).length > 0;
                         const hasMultiple = group.roles.length > 1;
                         const singleRole = !hasMultiple ? group.roles[0] : null;
 
                         if (singleRole) {
-                          const hasDescription = Boolean(
-                            singleRole.description || group.description
+                          const hasDetails = Boolean(
+                            singleRole.description ||
+                              group.description ||
+                              hasAssociatedProjects
                           );
                           return (
                             <div
@@ -215,7 +239,7 @@ export function Overlay({ scrollYProgress, settings }: OverlayProps) {
                               className="border-b border-white/[0.08] pb-5 last:border-b-0 last:pb-0"
                             >
                               <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                                {hasDescription ? (
+                                {hasDetails ? (
                                   <button
                                     type="button"
                                     onClick={() => setSelectedGroup(group)}
@@ -235,6 +259,12 @@ export function Overlay({ scrollYProgress, settings }: OverlayProps) {
                               </div>
                               <p className="mt-0.5 text-sm text-zinc-300">
                                 {group.company}
+                                {group.employmentType && (
+                                  <span className="text-zinc-400">
+                                    {" "}
+                                    · {group.employmentType}
+                                  </span>
+                                )}
                               </p>
 
                               {singleRole.award && (
@@ -255,9 +285,10 @@ export function Overlay({ scrollYProgress, settings }: OverlayProps) {
                           );
                         }
 
-                        const hasMultiDescription = Boolean(
+                        const hasMultiDetails = Boolean(
                           group.description ||
-                            group.roles.some((r) => Boolean(r.description))
+                            group.roles.some((r) => Boolean(r.description)) ||
+                            hasAssociatedProjects
                         );
 
                         return (
@@ -267,7 +298,7 @@ export function Overlay({ scrollYProgress, settings }: OverlayProps) {
                           >
                             {/* Company Header */}
                             <div className="flex flex-wrap items-baseline gap-x-2.5">
-                              {hasMultiDescription ? (
+                              {hasMultiDetails ? (
                                 <button
                                   type="button"
                                   onClick={() => setSelectedGroup(group)}
@@ -280,6 +311,11 @@ export function Overlay({ scrollYProgress, settings }: OverlayProps) {
                                 <h3 className="text-base font-semibold text-white sm:text-lg">
                                   {group.company}
                                 </h3>
+                              )}
+                              {group.employmentType && (
+                                <span className="text-xs text-zinc-400">
+                                  · {group.employmentType}
+                                </span>
                               )}
                               {group.totalDuration && (
                                 <span className="text-xs text-zinc-400">
@@ -296,7 +332,7 @@ export function Overlay({ scrollYProgress, settings }: OverlayProps) {
                                   className="relative"
                                 >
                                   <span
-                                    className={`absolute -left-[25px] top-1.5 h-2 w-2 rounded-full ${
+                                    className={`absolute left-[-20.5px] top-1.5 h-2 w-2 -translate-x-1/2 rounded-full ${
                                       role.isCurrent
                                         ? "bg-amber-400 shadow-[0_0_10px_rgba(245,158,11,0.85)]"
                                         : "bg-zinc-500"
@@ -340,15 +376,17 @@ export function Overlay({ scrollYProgress, settings }: OverlayProps) {
         </div>
       </div>
 
-      {/* Optional Experience Description Modal (opened via ↗ arrow) */}
-      <AnimatePresence>
-        {selectedGroup && (
+      {/* Optional Experience Description Modal (Portaled to document.body above Header z-40) */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {selectedGroup && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedGroup(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-md"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -356,8 +394,9 @@ export function Overlay({ scrollYProgress, settings }: OverlayProps) {
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[85vh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-3xl border border-white/15 bg-[#18181b]/95 p-6 shadow-2xl backdrop-blur-2xl sm:p-8"
+              className="relative w-full max-w-xl overflow-hidden rounded-3xl border border-white/15 bg-[#18181b]/95 shadow-2xl backdrop-blur-2xl"
             >
+              <div className="modal-scroll relative max-h-[85vh] overflow-y-auto overscroll-contain p-6 sm:p-8">
               <button
                 type="button"
                 onClick={() => setSelectedGroup(null)}
@@ -377,6 +416,12 @@ export function Overlay({ scrollYProgress, settings }: OverlayProps) {
                   </h3>
                   <p className="mt-1 text-sm text-zinc-300">
                     {selectedGroup.company}
+                    {selectedGroup.employmentType && (
+                      <span className="text-zinc-400">
+                        {" "}
+                        · {selectedGroup.employmentType}
+                      </span>
+                    )}
                   </p>
 
                   {(selectedGroup.roles[0].description ||
@@ -406,7 +451,12 @@ export function Overlay({ scrollYProgress, settings }: OverlayProps) {
                       ))}
                     </div>
                   )}
-                </>
+                  <ProjectDetailModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+        lockScroll={false}
+      />
+    </>
               ) : (
                 <>
                   <p className="text-xs font-medium tracking-[0.2em] uppercase text-amber-400">
@@ -417,6 +467,11 @@ export function Overlay({ scrollYProgress, settings }: OverlayProps) {
                   </p>
                   <h3 className="mt-2 pr-10 text-2xl font-semibold text-white">
                     {selectedGroup.company}
+                    {selectedGroup.employmentType && (
+                      <span className="ml-2 text-sm font-normal text-zinc-400">
+                        · {selectedGroup.employmentType}
+                      </span>
+                    )}
                   </h3>
 
                   {selectedGroup.description && (
@@ -425,9 +480,16 @@ export function Overlay({ scrollYProgress, settings }: OverlayProps) {
                     </p>
                   )}
 
-                  <div className="mt-6 space-y-4 border-t border-white/10 pt-5">
+                  <ol className="relative mt-6 ml-2 space-y-5 border-l border-white/15 pl-5">
                     {selectedGroup.roles.map((role, idx) => (
-                      <div key={`${role.title}-${idx}`}>
+                      <li key={`${role.title}-${idx}`} className="relative">
+                        <span
+                          className={`absolute left-[-20.5px] top-1.5 h-2 w-2 -translate-x-1/2 rounded-full ${
+                            role.isCurrent
+                              ? "bg-amber-400 shadow-[0_0_10px_rgba(245,158,11,0.85)]"
+                              : "bg-zinc-500"
+                          }`}
+                        />
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
                           <h4 className="text-sm font-semibold text-white sm:text-base">
                             {role.title}
@@ -448,19 +510,98 @@ export function Overlay({ scrollYProgress, settings }: OverlayProps) {
                           </p>
                         )}
                         {role.skills.length > 0 && (
-                          <p className="mt-1.5 text-xs text-zinc-400">
-                            {role.skills.join(", ")}
+                          <p className="mt-1.5 flex items-center gap-1.5 text-xs text-zinc-400">
+                            <Gem className="h-3 w-3 shrink-0 text-zinc-500" />
+                            <span>{role.skills.join(", ")}</span>
                           </p>
                         )}
-                      </div>
+                      </li>
                     ))}
-                  </div>
-                </>
+                  </ol>
+                  <ProjectDetailModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+        lockScroll={false}
+      />
+    </>
               )}
+
+              {/* Associated Projects for this Organization */}
+              {(() => {
+                const associated = getAssociatedProjects(
+                  selectedGroup.company,
+                  projects
+                );
+                if (associated.length === 0) return null;
+                return (
+                  <div className="mt-6 border-t border-white/10 pt-5">
+                    <h4 className="text-xs font-semibold tracking-widest uppercase text-zinc-400">
+                      Associated Projects
+                    </h4>
+                    <div className="mt-3 space-y-2.5">
+                      {associated.map((proj) => (
+                        <div
+                          key={proj.id}
+                          role="button"
+                          tabIndex={0}
+                          onClick={() => setSelectedProject(proj)}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              setSelectedProject(proj);
+                            }
+                          }}
+                          className="group rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-amber-400/40 hover:bg-white/[0.06] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                        >
+                          <div className="flex flex-wrap items-baseline justify-between gap-2">
+                            <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-white transition-colors group-hover:text-amber-200">
+                              <span>{proj.title}</span>
+                              <ArrowUpRight className="h-3.5 w-3.5 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-amber-300" />
+                            </p>
+                            {proj.timeline && (
+                              <span className="text-xs text-zinc-400">
+                                {proj.timeline}
+                              </span>
+                            )}
+                          </div>
+                          {proj.subtitle && (
+                            <p className="mt-0.5 text-[11px] font-medium tracking-wider uppercase text-amber-400/90">
+                              {proj.subtitle}
+                            </p>
+                          )}
+                          <p className="mt-1.5 text-xs leading-relaxed text-zinc-300">
+                            {proj.description}
+                          </p>
+                          {proj.liveUrl && (
+                            <a
+                              href={proj.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="mt-2.5 inline-flex items-center gap-1 text-xs font-medium text-amber-300 hover:underline"
+                            >
+                              <span>Live</span>
+                              <ExternalLink className="h-3 w-3" />
+                            </a>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+              </div>
             </motion.div>
           </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
+      <ProjectDetailModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+        lockScroll={false}
+      />
     </>
   );
 }
