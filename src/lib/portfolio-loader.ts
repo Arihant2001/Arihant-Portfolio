@@ -138,6 +138,45 @@ export async function getPortfolioContent(): Promise<{
             remoteSettings.profiles && remoteSettings.profiles.length > 0
               ? remoteSettings.profiles
               : DEFAULT_SITE_SETTINGS.profiles,
+          aboutMe: {
+            eyebrow:
+              remoteSettings.aboutMe?.eyebrow ||
+              DEFAULT_SITE_SETTINGS.aboutMe!.eyebrow,
+            headline:
+              remoteSettings.aboutMe?.headline ||
+              DEFAULT_SITE_SETTINGS.aboutMe!.headline,
+            intro:
+              remoteSettings.aboutMe?.intro ||
+              DEFAULT_SITE_SETTINGS.aboutMe!.intro,
+            recruiterNote:
+              remoteSettings.aboutMe?.recruiterNote ??
+              DEFAULT_SITE_SETTINGS.aboutMe!.recruiterNote,
+            education:
+              remoteSettings.aboutMe?.education &&
+              remoteSettings.aboutMe.education.length > 0
+                ? remoteSettings.aboutMe.education
+                : DEFAULT_SITE_SETTINGS.aboutMe!.education,
+            journey:
+              remoteSettings.aboutMe?.journey &&
+              remoteSettings.aboutMe.journey.length > 0
+                ? remoteSettings.aboutMe.journey
+                : DEFAULT_SITE_SETTINGS.aboutMe!.journey,
+            enjoyBuilding:
+              remoteSettings.aboutMe?.enjoyBuilding &&
+              remoteSettings.aboutMe.enjoyBuilding.length > 0
+                ? remoteSettings.aboutMe.enjoyBuilding
+                : DEFAULT_SITE_SETTINGS.aboutMe!.enjoyBuilding,
+            beyondWork:
+              remoteSettings.aboutMe?.beyondWork &&
+              remoteSettings.aboutMe.beyondWork.length > 0
+                ? remoteSettings.aboutMe.beyondWork
+                : DEFAULT_SITE_SETTINGS.aboutMe!.beyondWork,
+            creatorProfiles:
+              remoteSettings.aboutMe?.creatorProfiles &&
+              remoteSettings.aboutMe.creatorProfiles.length > 0
+                ? remoteSettings.aboutMe.creatorProfiles
+                : DEFAULT_SITE_SETTINGS.aboutMe!.creatorProfiles,
+          },
         }
       : defaultSettingsWithDurations;
 

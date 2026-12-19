@@ -58,7 +58,44 @@ export const SITE_SETTINGS_QUERY = groq`*[_type == "siteSettings"][0]{
   showResume,
   profileOrder,
   connectOrder,
-  floatingIcons
+  floatingIcons,
+  aboutMe{
+    eyebrow,
+    headline,
+    intro,
+    recruiterNote,
+    education[]{
+      institution,
+      degree,
+      period,
+      honors,
+      description,
+      highlights,
+      isCurrent
+    },
+    journey[]{
+      phase,
+      title,
+      body
+    },
+    enjoyBuilding[]{
+      title,
+      description,
+      tags
+    },
+    beyondWork[]{
+      title,
+      companyValue,
+      description
+    },
+    creatorProfiles[]{
+      platform,
+      title,
+      handleOrRole,
+      url,
+      visible
+    }
+  }
 }`;
 
 export const PROJECTS_QUERY = groq`*[_type == "project" && visible != false] | order(orderRank){

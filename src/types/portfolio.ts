@@ -54,6 +54,64 @@ export type ConnectProfileKey = "phone" | "linkedin" | "email";
 
 export type FloatingIconKey = CodingProfileKey | ConnectProfileKey;
 
+export interface EducationItem {
+  institution: string;
+  degree: string;
+  period: string;
+  honors?: string;
+  description?: string;
+  highlights?: string[];
+  isCurrent?: boolean;
+}
+
+export interface JourneyChapter {
+  phase: string;
+  title: string;
+  body: string;
+}
+
+export interface EnjoyBuildingItem {
+  title: string;
+  description: string;
+  tags?: string[];
+}
+
+export interface BeyondWorkItem {
+  title: string;
+  companyValue: string;
+  description: string;
+}
+
+export type CreatorPlatform =
+  | "linkedin"
+  | "github"
+  | "instagram"
+  | "youtube"
+  | "x"
+  | "medium"
+  | "substack"
+  | "other";
+
+export interface CreatorProfileItem {
+  platform: CreatorPlatform;
+  title: string;
+  handleOrRole?: string;
+  url: string;
+  visible?: boolean;
+}
+
+export interface AboutMeContent {
+  eyebrow: string;
+  headline: string;
+  intro: string;
+  recruiterNote?: string;
+  education: EducationItem[];
+  journey: JourneyChapter[];
+  enjoyBuilding: EnjoyBuildingItem[];
+  beyondWork: BeyondWorkItem[];
+  creatorProfiles: CreatorProfileItem[];
+}
+
 export interface SiteSettings {
   fullName: string;
   heroTagline: string;
@@ -92,6 +150,7 @@ export interface SiteSettings {
   profileOrder?: CodingProfileKey[];
   connectOrder?: ConnectProfileKey[];
   floatingIcons?: FloatingIconKey[];
+  aboutMe?: AboutMeContent;
 }
 
 export interface ProjectItem {

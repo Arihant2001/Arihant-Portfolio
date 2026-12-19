@@ -9,6 +9,7 @@ export const siteSettingsType = defineType({
     { name: "profiles", title: "Profiles" },
     { name: "connect", title: "Connect" },
     { name: "floatingBar", title: "Floating Bar" },
+    { name: "aboutMe", title: "About Me" },
   ],
   fieldsets: [
     {
@@ -24,6 +25,11 @@ export const siteSettingsType = defineType({
     {
       name: "floatingBarSection",
       title: "Floating Bar",
+      options: { collapsible: true, collapsed: false },
+    },
+    {
+      name: "aboutMeSection",
+      title: "About Me Page",
       options: { collapsible: true, collapsed: false },
     },
   ],
@@ -505,6 +511,157 @@ export const siteSettingsType = defineType({
         },
       ],
       initialValue: ["github", "linkedin", "email"],
+    }),
+    defineField({
+      name: "aboutMe",
+      title: "About Me Page Content",
+      type: "object",
+      group: "aboutMe",
+      fieldset: "aboutMeSection",
+      fields: [
+        {
+          name: "eyebrow",
+          title: "Page Eyebrow",
+          type: "string",
+          initialValue: "About Me",
+        },
+        {
+          name: "headline",
+          title: "Headline",
+          type: "text",
+          rows: 3,
+        },
+        {
+          name: "intro",
+          title: "Intro Thesis",
+          type: "text",
+          rows: 3,
+        },
+        {
+          name: "recruiterNote",
+          title: "How I Operate (Optional Callout)",
+          type: "text",
+          rows: 2,
+        },
+        {
+          name: "education",
+          title: "Education Timeline",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                { name: "institution", title: "Institution", type: "string" },
+                { name: "degree", title: "Degree / Program", type: "string" },
+                { name: "period", title: "Period (e.g. Jul 2019 – May 2023)", type: "string" },
+                { name: "honors", title: "Honors / Distinction (Optional)", type: "string" },
+                { name: "description", title: "Description (Optional)", type: "text", rows: 2 },
+                {
+                  name: "highlights",
+                  title: "Coursework / Highlights",
+                  type: "array",
+                  of: [{ type: "string" }],
+                },
+                {
+                  name: "isCurrent",
+                  title: "Currently Studying?",
+                  type: "boolean",
+                  initialValue: false,
+                },
+              ],
+            },
+          ],
+        },
+        {
+          name: "journey",
+          title: "My Journey (Chapters)",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                { name: "phase", title: "Phase / Timeline", type: "string" },
+                { name: "title", title: "Chapter Title", type: "string" },
+                { name: "body", title: "Narrative", type: "text", rows: 3 },
+              ],
+            },
+          ],
+        },
+        {
+          name: "enjoyBuilding",
+          title: "What I Enjoy Building",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                { name: "title", title: "Title", type: "string" },
+                { name: "description", title: "Description", type: "text", rows: 3 },
+                {
+                  name: "tags",
+                  title: "Tags",
+                  type: "array",
+                  of: [{ type: "string" }],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          name: "beyondWork",
+          title: "Beyond Work (Values-Aligned Interests)",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                { name: "title", title: "Interest / Activity", type: "string" },
+                { name: "companyValue", title: "Why It Matters at Work", type: "string" },
+                { name: "description", title: "Description", type: "text", rows: 3 },
+              ],
+            },
+          ],
+        },
+        {
+          name: "creatorProfiles",
+          title: "Social Media & Creator Profiles",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                {
+                  name: "platform",
+                  title: "Platform",
+                  type: "string",
+                  options: {
+                    list: [
+                      { title: "LinkedIn", value: "linkedin" },
+                      { title: "GitHub", value: "github" },
+                      { title: "Instagram", value: "instagram" },
+                      { title: "YouTube", value: "youtube" },
+                      { title: "X (Twitter)", value: "x" },
+                      { title: "Medium", value: "medium" },
+                      { title: "Substack", value: "substack" },
+                      { title: "Other", value: "other" },
+                    ],
+                  },
+                  initialValue: "linkedin",
+                },
+                { name: "title", title: "Display Title", type: "string" },
+                { name: "handleOrRole", title: "Handle / Focus (Optional)", type: "string" },
+                { name: "url", title: "Profile URL", type: "string" },
+                {
+                  name: "visible",
+                  title: "Show on About Page",
+                  type: "boolean",
+                  initialValue: true,
+                },
+              ],
+            },
+          ],
+        },
+      ],
     }),
   ],
 });

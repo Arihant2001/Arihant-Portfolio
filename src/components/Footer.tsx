@@ -93,10 +93,7 @@ export function Footer({ settings, source }: FooterProps) {
         </div>
       </motion.div>
 
-      <div className="mx-auto mt-12 flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6 text-xs text-zinc-500">
-        <span>
-          © {new Date().getFullYear()} {settings.fullName}
-        </span>
+      <div className="mx-auto mt-12 flex max-w-6xl flex-wrap items-center justify-end gap-4 border-t border-white/[0.08] pt-6 text-xs text-zinc-500">
         <div className="flex items-center gap-4">
           <span>
             {source === "sanity" ? "Sanity CMS" : "Default Content"}
