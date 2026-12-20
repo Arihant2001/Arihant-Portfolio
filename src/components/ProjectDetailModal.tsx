@@ -139,7 +139,7 @@ export function ProjectDetailModal({
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 text-xs font-medium text-white transition-colors hover:border-amber-400/50 hover:text-amber-300"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-xs font-medium text-amber-300 transition-colors hover:border-amber-300/70 hover:bg-amber-400/20 hover:text-amber-200"
                     >
                       <span>Live</span>
                       <ExternalLink className="h-3 w-3" />

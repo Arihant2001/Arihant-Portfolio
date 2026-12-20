@@ -76,8 +76,8 @@ export function Projects({ projects, settings }: ProjectsProps) {
               key={project.id}
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.28, ease: "easeOut", delay: idx * 0.06 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.28, ease: "easeOut", delay: idx * 0.05 }}
               onClick={() => setSelected(project)}
               role="button"
               tabIndex={0}
@@ -87,7 +87,7 @@ export function Projects({ projects, settings }: ProjectsProps) {
                   setSelected(project);
                 }
               }}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/45 hover:bg-white/[0.05] hover:shadow-[inset_0_0_36px_-12px_rgba(245,158,11,0.24)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 sm:p-7"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl transition-[border-color,background-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-amber-400/45 hover:bg-white/[0.05] hover:shadow-[inset_0_0_36px_-12px_rgba(245,158,11,0.24)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 sm:p-7"
             >
               <div>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -130,7 +130,7 @@ export function Projects({ projects, settings }: ProjectsProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 text-xs font-medium text-white transition-colors hover:border-amber-400/50 hover:text-amber-300"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-xs font-medium text-amber-300 transition-colors hover:border-amber-300/70 hover:bg-amber-400/20 hover:text-amber-200"
                     >
                       <span>Live</span>
                       <ExternalLink className="h-3 w-3" />
