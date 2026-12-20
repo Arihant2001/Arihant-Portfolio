@@ -44,12 +44,15 @@ export function Projects({ projects, settings }: ProjectsProps) {
   return (
     <section
       id="work"
-      className="relative z-20 bg-[#121212] px-6 pt-12 pb-10 sm:px-10 sm:pt-16"
+      className="relative z-20 bg-[#121212] px-6 pt-0 pb-6 sm:px-10 sm:pt-16 sm:pb-10"
     >
       {/* Subtle Ambient Glow */}
       <div className="pointer-events-none absolute top-0 left-1/2 h-96 w-[42rem] -translate-x-1/2 rounded-full bg-amber-500/[0.06] blur-[120px]" />
 
       <div className="relative mx-auto max-w-6xl">
+        {/* Mobile separator between Experience and Projects */}
+        <div className="mb-6 border-t border-white/[0.08] sm:hidden" />
+
         {/* 1. Projects Section */}
         <motion.div
           id="projects"
@@ -67,7 +70,7 @@ export function Projects({ projects, settings }: ProjectsProps) {
           </p>
         </motion.div>
 
-        <div className="mb-10 grid gap-6 md:grid-cols-2">
+        <div className="mb-6 grid gap-6 md:grid-cols-2 sm:mb-10">
           {projects.map((project, idx) => (
             <motion.article
               key={project.id}
@@ -152,7 +155,7 @@ export function Projects({ projects, settings }: ProjectsProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.28, ease: "easeOut" }}
-          className="mb-10 scroll-mt-24 border-t border-white/[0.08] pt-10"
+          className="mb-6 scroll-mt-24 border-t border-white/[0.08] pt-6 sm:mb-10 sm:pt-10"
         >
           <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-4xl">
@@ -210,7 +213,7 @@ export function Projects({ projects, settings }: ProjectsProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.28, ease: "easeOut" }}
-          className="scroll-mt-24 border-t border-white/[0.08] pt-10"
+          className="scroll-mt-24 border-t border-white/[0.08] pt-6 sm:pt-10"
         >
           <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-4xl">

@@ -28,6 +28,7 @@ export function ScrollyCanvas({ settings, projects }: ScrollyCanvasProps) {
 
   const [loadedCount, setLoadedCount] = useState(0);
   const [isReady, setIsReady] = useState(false);
+  const [isExperienceSection, setIsExperienceSection] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -99,8 +100,10 @@ export function ScrollyCanvas({ settings, projects }: ScrollyCanvasProps) {
 
     const offsetX = isDesktop
       ? displayWidth * 0.16
-      : (displayWidth - drawWidth) * 0.48;
-    const offsetY = (displayHeight - drawHeight) * 0.32;
+      : (displayWidth - drawWidth) * 0.48 - 20;
+    const offsetY = isDesktop
+      ? (displayHeight - drawHeight) * 0.32
+      : (displayHeight - drawHeight) * 0.18;
 
     ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
   }, []);
@@ -155,6 +158,11 @@ export function ScrollyCanvas({ settings, projects }: ScrollyCanvasProps) {
 
   // Scrub frame index smoothly on scroll
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    const inExperience = latest >= 0.55;
+    if (inExperience !== isExperienceSection) {
+      setIsExperienceSection(inExperience);
+    }
+
     const clamped = Math.max(0, Math.min(1, latest));
     const nextFrame = Math.min(
       TOTAL_FRAMES - 1,
@@ -178,17 +186,20 @@ export function ScrollyCanvas({ settings, projects }: ScrollyCanvasProps) {
     <section
       ref={containerRef}
       aria-label="Interactive scrollytelling hero"
-      className="relative h-[750vh] w-full bg-[#121212]"
+      className="relative h-[560vh] w-full bg-[#121212] md:h-[750vh]"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#121212]">
         <canvas
           ref={canvasRef}
-          className="block h-full w-full"
+          className={`block h-full w-full transition-opacity duration-300 ${
+            isExperienceSection ? "opacity-0 md:opacity-100" : "opacity-100"
+          }`}
           aria-hidden="true"
         />
 
-        {/* Left-side studio blend + subtle vignette & seamless bottom blend into #121212 */}
+        {/* Left-side studio blend + mobile bottom readability gradient + vignette */}
         <div className="pointer-events-none absolute inset-0 hidden md:block bg-gradient-to-r from-[#121212] via-[#121212]/75 via-35% to-transparent to-60%" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-[#121212] via-[#121212]/80 to-transparent md:hidden" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_45%,transparent_40%,rgba(18,18,18,0.65)_100%)]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#121212] via-[#121212]/60 to-transparent" />
 

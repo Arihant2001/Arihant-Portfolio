@@ -245,9 +245,11 @@ export function FloatingSocialDock({
     email: settings.email
       ? {
           label: "Email",
-          href: `mailto:${settings.email}`,
+          href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+            settings.email
+          )}`,
           icon: <GmailIcon className="h-5 w-5" />,
-          external: false,
+          external: true,
         }
       : null,
     phone: settings.phoneNumber
@@ -299,7 +301,7 @@ export function FloatingSocialDock({
           exit={{ opacity: 0, y: 16 }}
           transition={{ duration: 0.22, ease: "easeOut" }}
           aria-label="Quick social links"
-          className="fixed right-6 bottom-6 z-40 flex items-center gap-2 rounded-full border border-white/10 bg-[#121212]/60 p-2 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-2xl backdrop-saturate-150"
+          className="fixed right-3.5 bottom-3.5 z-40 flex items-center gap-1 rounded-full border border-white/10 bg-[#121212]/60 p-1 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-2xl backdrop-saturate-150 sm:right-6 sm:bottom-6 sm:gap-1 sm:p-1"
         >
           {items.map((item) => (
             <a
@@ -309,7 +311,7 @@ export function FloatingSocialDock({
               rel={item.external ? "noopener noreferrer" : undefined}
               aria-label={item.label}
               title={item.label}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-zinc-300 transition-colors hover:bg-white/[0.1] hover:text-amber-300"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-zinc-300 transition-colors hover:bg-white/[0.1] hover:text-amber-300 [&_svg]:h-4 [&_svg]:w-4 sm:h-9 sm:w-9"
             >
               {item.icon}
             </a>

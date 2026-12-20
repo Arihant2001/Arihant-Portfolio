@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 
 interface HeaderProps {
   fullName: string;
@@ -11,6 +11,7 @@ interface HeaderProps {
 
 export function Header({ fullName }: HeaderProps) {
   const [isGlass, setIsGlass] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
   const isAboutPage = pathname === "/about";
@@ -54,6 +55,7 @@ export function Header({ fullName }: HeaderProps) {
   }, [isAboutPage]);
 
   const scrollToExperience = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    setMobileMenuOpen(false);
     if (isAboutPage) {
       e.preventDefault();
       router.push("/#experience");
@@ -73,6 +75,7 @@ export function Header({ fullName }: HeaderProps) {
     e: React.MouseEvent<HTMLAnchorElement>,
     id: string
   ) => {
+    setMobileMenuOpen(false);
     const el = document.getElementById(id);
     if (!el) {
       if (isAboutPage) {
@@ -97,10 +100,10 @@ export function Header({ fullName }: HeaderProps) {
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between py-4 sm:py-5">
-        <div className="flex items-center gap-3 sm:gap-4">
+        <div className="flex items-center gap-2.5 sm:gap-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 text-base font-semibold tracking-tight text-white transition-colors hover:text-amber-300"
+            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold tracking-tight text-white transition-colors hover:text-amber-300 sm:gap-2.5 sm:text-base"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -132,24 +135,22 @@ export function Header({ fullName }: HeaderProps) {
             <span>{fullName}</span>
           </Link>
 
-          <Link
-            href="/about"
-            className={`group inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium text-white transition-all hover:border-amber-400/45 hover:bg-white/[0.08] hover:text-amber-300 ${
-              isAboutPage
-                ? "border-white/25 bg-white/[0.08]"
-                : "border-white/15 bg-white/[0.04]"
-            }`}
-          >
-            <span>About Me</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-zinc-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-amber-300" />
-          </Link>
+          {!isAboutPage && (
+            <Link
+              href="/about"
+              className="group hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-xs font-medium text-white transition-all hover:border-amber-400/45 hover:bg-white/[0.08] hover:text-amber-300 sm:inline-flex"
+            >
+              <span>About Me</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-zinc-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-amber-300" />
+            </Link>
+          )}
         </div>
 
-        <nav className="flex items-center gap-4 text-xs font-medium tracking-wide text-zinc-400 sm:gap-6 sm:text-sm">
+        <nav className="hidden items-center gap-4 text-xs font-medium tracking-wide text-zinc-400 sm:flex sm:gap-6 sm:text-sm">
           <a
             href="#experience"
             onClick={scrollToExperience}
-            className="hidden transition-colors hover:text-amber-300 sm:inline"
+            className="transition-colors hover:text-amber-300"
           >
             Experience
           </a>
@@ -170,7 +171,7 @@ export function Header({ fullName }: HeaderProps) {
           <a
             href="#achievements"
             onClick={(e) => scrollToSection(e, "achievements")}
-            className="hidden transition-colors hover:text-amber-300 sm:inline"
+            className="transition-colors hover:text-amber-300"
           >
             Achievements
           </a>
@@ -184,12 +185,88 @@ export function Header({ fullName }: HeaderProps) {
           <a
             href="#contact"
             onClick={(e) => scrollToSection(e, "contact")}
-            className="text-amber-300 transition-colors hover:text-amber-200"
+            className="whitespace-nowrap text-amber-300 transition-colors hover:text-amber-200"
           >
             Connect with Me
           </a>
         </nav>
+
+        {/* Mobile labeled dropdown trigger */}
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileMenuOpen}
+          className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:border-amber-400/45 hover:text-amber-300 sm:hidden"
+        >
+          <span>Explore</span>
+          <ChevronDown
+            className={`h-3.5 w-3.5 transition-transform duration-200 ${
+              mobileMenuOpen ? "rotate-180 text-amber-300" : ""
+            }`}
+          />
+        </button>
       </div>
+
+      {/* Compact Mobile Dropdown Section List */}
+      {mobileMenuOpen && (
+        <div className="mx-auto max-w-6xl sm:hidden">
+          <nav className="ml-auto mb-2 flex w-48 flex-col gap-0.5 rounded-2xl border border-white/15 bg-[#121212]/95 p-1.5 text-xs font-medium text-zinc-300 shadow-2xl backdrop-blur-2xl">
+            <a
+              href="#experience"
+              onClick={scrollToExperience}
+              className="rounded-xl px-3 py-2 transition-colors hover:bg-white/[0.06] hover:text-amber-300"
+            >
+              Experience
+            </a>
+            <a
+              href="#projects"
+              onClick={(e) => scrollToSection(e, "projects")}
+              className="rounded-xl px-3 py-2 transition-colors hover:bg-white/[0.06] hover:text-amber-300"
+            >
+              Projects
+            </a>
+            <a
+              href="#skills"
+              onClick={(e) => scrollToSection(e, "skills")}
+              className="rounded-xl px-3 py-2 transition-colors hover:bg-white/[0.06] hover:text-amber-300"
+            >
+              Skills
+            </a>
+            <a
+              href="#achievements"
+              onClick={(e) => scrollToSection(e, "achievements")}
+              className="rounded-xl px-3 py-2 transition-colors hover:bg-white/[0.06] hover:text-amber-300"
+            >
+              Achievements
+            </a>
+            <a
+              href="#profiles"
+              onClick={(e) => scrollToSection(e, "profiles")}
+              className="rounded-xl px-3 py-2 transition-colors hover:bg-white/[0.06] hover:text-amber-300"
+            >
+              Profiles
+            </a>
+            <a
+              href="#contact"
+              onClick={(e) => scrollToSection(e, "contact")}
+              className="rounded-xl px-3 py-2 text-amber-300 transition-colors hover:bg-white/[0.06] hover:text-amber-200"
+            >
+              Connect with Me
+            </a>
+            {!isAboutPage && (
+              <Link
+                href="/about"
+                onClick={() => setMobileMenuOpen(false)}
+                className="mt-0.5 flex items-center justify-between border-t border-white/[0.08] px-3 pt-2 pb-1.5 text-zinc-200 transition-colors hover:text-amber-300"
+              >
+                <span>About Me</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-zinc-400" />
+              </Link>
+            )}
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

@@ -17,9 +17,9 @@ export function Footer({ settings, source }: FooterProps) {
       settings.showPhone !== false && settings.phoneNumber ? (
         <div
           key="phone"
-          className="inline-flex h-12 items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-5 text-sm font-medium text-zinc-200"
+          className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 text-xs font-medium text-zinc-200 sm:h-12 sm:gap-2 sm:px-5 sm:text-sm"
         >
-          <Phone className="h-4 w-4 text-zinc-200" />
+          <Phone className="h-3.5 w-3.5 text-zinc-200 sm:h-4 sm:w-4" />
           <span>{settings.phoneNumber}</span>
         </div>
       ) : null,
@@ -30,24 +30,32 @@ export function Footer({ settings, source }: FooterProps) {
           href={settings.linkedinUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex h-12 items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-5 text-sm font-medium text-zinc-200 transition-all hover:border-amber-400/50 hover:bg-white/[0.12] hover:text-amber-200"
+          className="group inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 text-xs font-medium text-zinc-200 transition-all hover:border-amber-400/50 hover:bg-white/[0.12] hover:text-amber-200 sm:h-12 sm:gap-2 sm:px-5 sm:text-sm"
         >
-          <LinkedInIcon className="h-4 w-4 text-zinc-200 transition-colors group-hover:text-amber-300" />
+          <LinkedInIcon className="h-3.5 w-3.5 text-zinc-200 transition-colors group-hover:text-amber-300 sm:h-4 sm:w-4" />
           <span className="transition-colors group-hover:text-amber-200">
             LinkedIn
           </span>
-          <ArrowUpRight className="h-3.5 w-3.5 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-amber-300" />
+          <ArrowUpRight className="h-3 w-3 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-amber-300 sm:h-3.5 sm:w-3.5" />
         </a>
       ) : null,
     email:
       settings.showEmail !== false && settings.email ? (
-        <div
+        <a
           key="email"
-          className="inline-flex h-12 items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-5 text-sm font-medium text-zinc-200"
+          href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+            settings.email
+          )}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 text-xs font-medium text-zinc-200 transition-all hover:border-amber-400/50 hover:bg-white/[0.12] hover:text-amber-200 sm:h-12 sm:gap-2.5 sm:px-5 sm:text-sm"
         >
-          <GmailIcon className="h-4 w-4 text-zinc-200" />
-          <span>{settings.email}</span>
-        </div>
+          <GmailIcon className="h-3.5 w-3.5 text-zinc-200 transition-colors group-hover:text-amber-300 sm:h-4 sm:w-4" />
+          <span className="transition-colors group-hover:text-amber-200">
+            {settings.email}
+          </span>
+          <ArrowUpRight className="h-3 w-3 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-amber-300 sm:h-3.5 sm:w-3.5" />
+        </a>
       ) : null,
   };
 
@@ -70,7 +78,7 @@ export function Footer({ settings, source }: FooterProps) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.28, ease: "easeOut" }}
-        className="mx-auto flex max-w-6xl flex-col justify-between gap-8 border-t border-white/[0.08] pt-10 sm:flex-row sm:items-end"
+        className="mx-auto flex max-w-6xl flex-col justify-between gap-8 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-end sm:pt-10"
       >
         <div>
           <p className="text-xs font-medium tracking-[0.2em] uppercase text-amber-400">
@@ -87,7 +95,7 @@ export function Footer({ settings, source }: FooterProps) {
         {/* Ordered Connect Profiles: Call, LinkedIn, Email */}
         <div
           id="footer-social-dock"
-          className="flex flex-wrap items-center gap-2.5 sm:justify-end"
+          className="flex flex-wrap items-center justify-start gap-2.5 sm:flex-wrap-reverse sm:items-end sm:self-end sm:justify-end"
         >
           {orderedConnectItems}
         </div>

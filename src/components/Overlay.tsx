@@ -84,7 +84,8 @@ export function Overlay({ scrollYProgress, settings, projects }: OverlayProps) {
       const content = expContentRef.current;
       if (!viewport || !content) return;
       const overflow = content.offsetHeight - viewport.clientHeight;
-      maxOffsetRef.current = overflow > 0 ? overflow + 48 : 0;
+      const extraBottom = window.innerWidth < 640 ? 12 : 48;
+      maxOffsetRef.current = overflow > 0 ? overflow + extraBottom : 0;
       updateExpY(scrollYProgress.get());
     };
 
@@ -119,8 +120,8 @@ export function Overlay({ scrollYProgress, settings, projects }: OverlayProps) {
 
   return (
     <>
-      <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
-        <div className="relative mx-auto h-full w-full max-w-6xl px-6 sm:px-10">
+      <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-6 sm:px-10">
+        <div className="relative mx-auto h-full w-full max-w-6xl">
           <AnimatePresence mode="wait">
             {activeSection === 0 && (
               <motion.div
@@ -129,10 +130,10 @@ export function Overlay({ scrollYProgress, settings, projects }: OverlayProps) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -28 }}
                 transition={{ duration: 0.28, ease: "easeOut" }}
-                className="absolute inset-0 flex flex-col items-start justify-end pb-20 text-left sm:justify-center sm:pb-0"
+                className="absolute inset-0 flex flex-col items-start justify-end pb-24 text-left sm:justify-center sm:pb-0"
               >
                 <div className="max-w-xl">
-                  <h1 className="text-4xl font-semibold tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] sm:text-6xl lg:text-7xl">
+                  <h1 className="text-3xl font-semibold tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] sm:text-6xl lg:text-7xl">
                     {settings.fullName}
                   </h1>
                   <p className="mt-3 text-sm font-medium tracking-wide text-zinc-300 sm:text-lg">
@@ -159,7 +160,7 @@ export function Overlay({ scrollYProgress, settings, projects }: OverlayProps) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -28 }}
                 transition={{ duration: 0.28, ease: "easeOut" }}
-                className="absolute inset-0 flex flex-col items-start justify-end pb-20 text-left sm:justify-center sm:pb-0"
+                className="absolute inset-0 flex flex-col items-start justify-end pb-24 text-left sm:justify-center sm:pb-0"
               >
                 <div className="max-w-xl text-left">
                   <p className="text-xs font-medium tracking-[0.2em] uppercase text-amber-400">
@@ -182,7 +183,7 @@ export function Overlay({ scrollYProgress, settings, projects }: OverlayProps) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -28 }}
                 transition={{ duration: 0.28, ease: "easeOut" }}
-                className="absolute inset-0 flex flex-col items-start justify-end pb-20 text-left sm:justify-center sm:pb-0"
+                className="absolute inset-0 flex flex-col items-start justify-end pb-24 text-left sm:justify-center sm:pb-0"
               >
                 <div className="max-w-xl text-left">
                   <p className="text-xs font-medium tracking-[0.2em] uppercase text-cyan-300">
@@ -205,7 +206,7 @@ export function Overlay({ scrollYProgress, settings, projects }: OverlayProps) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -28 }}
                 transition={{ duration: 0.28, ease: "easeOut" }}
-                className="absolute inset-0 flex flex-col items-start justify-start pt-20 pb-8 text-left"
+                className="absolute inset-0 flex flex-col items-start justify-start pt-20 pb-4 text-left sm:pb-8"
               >
                 <h2 className="mb-5 shrink-0 text-2xl font-semibold tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] sm:text-4xl">
                   Experience
@@ -253,7 +254,7 @@ export function Overlay({ scrollYProgress, settings, projects }: OverlayProps) {
                                     {singleRole.title}
                                   </h3>
                                 )}
-                                <span className="text-xs text-zinc-400">
+                                <span className="hidden text-xs text-zinc-400 sm:inline">
                                   {singleRole.period}
                                 </span>
                               </div>
@@ -265,6 +266,9 @@ export function Overlay({ scrollYProgress, settings, projects }: OverlayProps) {
                                     · {group.employmentType}
                                   </span>
                                 )}
+                              </p>
+                              <p className="mt-0.5 text-xs text-zinc-400 sm:hidden">
+                                {singleRole.period}
                               </p>
 
                               {singleRole.award && (
@@ -318,11 +322,16 @@ export function Overlay({ scrollYProgress, settings, projects }: OverlayProps) {
                                 </span>
                               )}
                               {group.totalDuration && (
-                                <span className="text-xs text-zinc-400">
+                                <span className="hidden text-xs text-zinc-400 sm:inline">
                                   · {group.totalDuration}
                                 </span>
                               )}
                             </div>
+                            {group.totalDuration && (
+                              <p className="mt-0.5 text-xs text-zinc-400 sm:hidden">
+                                {group.totalDuration}
+                              </p>
+                            )}
 
                             {/* Connected Vertical Timeline */}
                             <ol className="relative mt-3.5 ml-2 space-y-3.5 border-l border-white/15 pl-5">
@@ -343,10 +352,13 @@ export function Overlay({ scrollYProgress, settings, projects }: OverlayProps) {
                                     <p className="text-sm font-semibold text-zinc-100 sm:text-base">
                                       {role.title}
                                     </p>
-                                    <span className="text-xs text-zinc-400">
+                                    <span className="hidden text-xs text-zinc-400 sm:inline">
                                       {role.period}
                                     </span>
                                   </div>
+                                  <p className="mt-0.5 text-xs text-zinc-400 sm:hidden">
+                                    {role.period}
+                                  </p>
 
                                   {role.award && (
                                     <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-amber-300/95">

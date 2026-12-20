@@ -32,7 +32,7 @@ export function AboutContent({ about }: AboutContentProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.32, ease: "easeOut" }}
-          className="pb-10"
+          className="pb-6 sm:pb-10"
         >
           <Link
             href="/"
@@ -98,7 +98,7 @@ export function AboutContent({ about }: AboutContentProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.28, ease: "easeOut" }}
-            className="border-t border-white/[0.08] py-10"
+            className="border-t border-white/[0.08] py-6 sm:py-10"
           >
             <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
@@ -172,7 +172,7 @@ export function AboutContent({ about }: AboutContentProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.28, ease: "easeOut" }}
-            className="border-t border-white/[0.08] py-10"
+            className="border-t border-white/[0.08] py-6 sm:py-10"
           >
             <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
@@ -223,7 +223,7 @@ export function AboutContent({ about }: AboutContentProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.28, ease: "easeOut" }}
-            className="border-t border-white/[0.08] py-10"
+            className="border-t border-white/[0.08] py-6 sm:py-10"
           >
             <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
@@ -270,7 +270,7 @@ export function AboutContent({ about }: AboutContentProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.28, ease: "easeOut" }}
-            className="border-t border-white/[0.08] py-10"
+            className="border-t border-white/[0.08] py-6 sm:py-10"
           >
             <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
@@ -316,7 +316,7 @@ export function AboutContent({ about }: AboutContentProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.28, ease: "easeOut" }}
-            className="border-t border-white/[0.08] py-10"
+            className="border-t border-white/[0.08] py-6 sm:py-10"
           >
             <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
               <div className="shrink-0">

@@ -23,7 +23,7 @@ interface ProfilesProps {
 
 function getPlatformIcon(platform: ProfilePlatform) {
   const iconClass =
-    "h-4 w-4 text-zinc-200 transition-colors group-hover:text-amber-300";
+    "h-3.5 w-3.5 text-zinc-200 transition-colors group-hover:text-amber-300 sm:h-4 sm:w-4";
   switch (platform) {
     case "leetcode":
       return <LeetCodeIcon className={iconClass} />;
@@ -138,14 +138,14 @@ export function Profiles({ settings }: ProfilesProps) {
   return (
     <section
       id="profiles"
-      className="scroll-mt-24 bg-[#121212] px-6 pb-10 sm:px-10"
+      className="scroll-mt-24 bg-[#121212] px-6 pb-6 sm:px-10 sm:pb-10"
     >
       <motion.div
         initial={{ opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.28, ease: "easeOut" }}
-        className="mx-auto flex max-w-6xl flex-col justify-between gap-8 border-t border-white/[0.08] pt-10 sm:flex-row sm:items-end"
+        className="mx-auto flex max-w-6xl flex-col justify-between gap-8 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-end sm:pt-10"
       >
         <div className="shrink-0">
           <p className="text-xs font-medium tracking-[0.2em] uppercase text-amber-400">
@@ -160,14 +160,14 @@ export function Profiles({ settings }: ProfilesProps) {
           </p>
         </div>
 
-        <div className="flex flex-wrap-reverse items-end gap-3 sm:self-end sm:justify-end">
+        <div className="flex flex-wrap items-center justify-start gap-3 sm:flex-wrap-reverse sm:items-end sm:self-end sm:justify-end">
           {visibleProfiles.map((profile) => (
             <a
               key={`${profile.platform}-${profile.title}`}
               href={profile.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex h-11 items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-4 text-xs font-medium text-zinc-200 transition-all hover:border-amber-400/40 hover:bg-white/[0.08] hover:text-amber-200 sm:text-sm"
+              className="group inline-flex h-9 items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 text-xs font-medium text-zinc-200 transition-all hover:border-amber-400/40 hover:bg-white/[0.08] hover:text-amber-200 sm:h-11 sm:gap-2.5 sm:px-4 sm:text-sm"
             >
               {getPlatformIcon(profile.platform)}
               <span className="transition-colors group-hover:text-amber-200">
