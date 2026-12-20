@@ -134,10 +134,7 @@ export async function getPortfolioContent(): Promise<{
             remoteSettings.skillCategories as unknown as RawSkillCategory[],
             DEFAULT_SITE_SETTINGS.skillCategories
           ),
-          profiles:
-            remoteSettings.profiles && remoteSettings.profiles.length > 0
-              ? remoteSettings.profiles
-              : DEFAULT_SITE_SETTINGS.profiles,
+          profiles: remoteSettings.profiles || [],
           aboutMe: {
             eyebrow:
               remoteSettings.aboutMe?.eyebrow ||

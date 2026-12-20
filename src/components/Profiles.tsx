@@ -122,13 +122,20 @@ export function Profiles({ settings }: ProfilesProps) {
     orderedDedicated.push(dedicatedMap.resume);
   }
 
-  const dedicatedPlatforms = new Set(orderedDedicated.map((p) => p.platform));
+  const dedicatedPlatformKeys = new Set<ProfilePlatform>([
+    "leetcode",
+    "codechef",
+    "geeksforgeeks",
+    "hackerrank",
+    "github",
+    "resume",
+  ]);
   const extraProfiles = (settings.profiles || []).filter(
     (p) =>
       p.visible !== false &&
       p.url &&
       p.title &&
-      !dedicatedPlatforms.has(p.platform)
+      !dedicatedPlatformKeys.has(p.platform)
   );
 
   const visibleProfiles = [...orderedDedicated, ...extraProfiles];
